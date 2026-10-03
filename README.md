@@ -45,3 +45,6 @@ npm run deploy:preview   # 部署預覽站（Frank 的 Cloudflare，整站不給
 
 推到 `main` 會由 GitHub Actions 自動建置、跑 `verify`、部署到 GitHub Pages（`.github/workflows/deploy.yml`）。
 任何一步失敗都不會部署，線上維持上一版。
+
+⚠️ 這段只在 repo 的 Settings → Pages → Source 是「GitHub Actions」時成立。還是「Deploy from a branch」的時候推到 `main`，
+GitHub 會直接把 `main` 根目錄（這份 README 與原始碼）當網站發出去。切換步驟與現況見 `../00-plan/MIGRATION-PLAN.md` 第八節。

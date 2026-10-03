@@ -1,6 +1,6 @@
 import type { CategoryKey, SubKey } from "@/lib/types";
 
-// 作品分類。分類名稱照舊站；intro 是新站加的一句說明，用的是舊站首頁簡介裡的原句。
+// 作品分類。分類名稱照舊站；intro 是新站加的一句說明，改寫自舊站首頁簡介（不是原句，列在 00-plan/MIGRATION-PLAN.md「新加的文字」給客戶確認）。
 export type Category = {
   key: CategoryKey;
   label: string;

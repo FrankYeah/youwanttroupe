@@ -6,6 +6,7 @@
 ## 一定要知道的
 
 - **`CNAME` 不准動**（連動 GoDaddy 的 DNS）。客戶特別交代過。
+- **推到 `main` 之前先確認 Pages Source 已經是「GitHub Actions」**（`gh api repos/YouWantTroupe/youwant/pages --jq .build_type` 要是 `workflow`，`legacy` 就是還沒切）。沒切就推，正式站會變成這份 repo 的 README。順序見 README「指令」最後一段。
 - 正式站是客戶自己的 GitHub Pages（repo `YouWantTroupe/youwant`），預覽站是 Frank 的 Cloudflare Pages（`npm run deploy:preview`）。
   客戶的 GitHub 帳密不由 AI 輸入；需要客戶帳號的操作請 Frank 自己登入。
 - 圖片全在客戶的 ImageKit。**網址一定要經過 `lib/ik.ts` 加 `tr=w-…`**：超過約 2500 萬像素的原圖，不帶轉換參數會回 400。
