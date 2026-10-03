@@ -10,6 +10,8 @@
 - 正式站是客戶自己的 GitHub Pages（repo `YouWantTroupe/youwant`，remote `origin`，Frank 只有讀取權）。
   給客戶看的預覽站是 Frank 的 GitHub repo `FrankYeah/youwanttroupe`（remote `frank`，`git push frank rebuild:main` 就部署到
   https://frankyeah.github.io/youwanttroupe/）；另有一個給 Frank 自己看的 Cloudflare 預覽站（`npm run deploy:preview`）。
+  ⚠️ Cloudflare 預覽站對影片的分段請求一律回 200（2026-10-04 實測，GitHub Pages 回 206），iPhone 的 Safari 要 206 才播得了影片，
+  所以要在手機上看首頁短片、或要傳給別人看，一律用 GitHub 預覽站。
   客戶的 GitHub 帳密不由 AI 輸入；需要客戶帳號的操作請 Frank 自己登入。
 - **GitHub 預覽站掛在 `/youwanttroupe` 子路徑底下**：`<Link>` 會自己加前綴，直接寫路徑的（`<img src>`、影片、封面、metadata 的圖示）
   一律經過 `lib/site.ts` 的 `withBase()`。漏了只有預覽站會壞（本機 `npm run dev` 在根目錄，看不出來），
