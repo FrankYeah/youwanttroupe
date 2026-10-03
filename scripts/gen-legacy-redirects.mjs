@@ -1,5 +1,7 @@
 // 舊站網址 → 新站網址的轉址頁（寫進 public/，建置時原樣複製到 out/）。
 // GitHub Pages 沒有伺服器端轉址，所以每個舊網址放一個立刻跳轉的小頁面（meta refresh＋JS＋canonical）。
+// 跳轉目標寫成相對路徑（"team/"）：舊網址都在根目錄，正式站跳到 /team/、掛在子路徑的預覽站跳到 /youwanttroupe/team/，
+// 同一份檔案兩邊都對。canonical 照樣寫正式站的完整網址。
 // 用法：node scripts/gen-legacy-redirects.mjs   （改了對照表才需要重跑）
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -22,6 +24,9 @@ export const LEGACY = {
   "newMessage.html": "/works/activity/youwant-night-2/",
 };
 
+// "/team/" → "team/"
+export const relative = (to) => to.replace(/^\//, "");
+
 const page = (to) => `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -30,12 +35,12 @@ const page = (to) => `<!doctype html>
 <title>頁面已搬家｜慾望劇團 You Want Troupe</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://youwanttroupe.com${to.split("#")[0]}">
-<meta http-equiv="refresh" content="0; url=${to}">
-<script>location.replace(${JSON.stringify(to)})</script>
+<meta http-equiv="refresh" content="0; url=${relative(to)}">
+<script>location.replace(${JSON.stringify(relative(to))})</script>
 <style>body{margin:0;padding:2rem;background:#120c0a;color:#f7f3dc;font:1.1rem/1.8 "PingFang TC",sans-serif}a{color:#f6b272}</style>
 </head>
 <body>
-<p>這一頁已經搬到<a href="${to}">新的位置</a>。</p>
+<p>這一頁已經搬到<a href="${relative(to)}">新的位置</a>。</p>
 </body>
 </html>
 `;

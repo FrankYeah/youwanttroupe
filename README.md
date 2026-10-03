@@ -11,6 +11,7 @@ https://youwanttroupe.com 的原始碼。Next.js 16＋Tailwind CSS 4，建置成
 | 首頁簡介、年表、成員、聯絡資訊 | `content/site.ts` |
 | 三大分類的名稱與一句說明 | `content/categories.ts` |
 | 首頁開場的劇照 | `content/home.ts` |
+| 首頁開場下面的劇團短片 | `public/video/`（橫式、直式各一支＋各一張封面），檔名寫在 `components/home/StoryVideo.tsx`；換片的轉檔設定寫在那支的檔頭 |
 
 ### 新增一個作品
 
@@ -45,6 +46,9 @@ npm run deploy:preview   # 部署預覽站（Frank 的 Cloudflare，整站不給
 
 推到 `main` 會由 GitHub Actions 自動建置、跑 `verify`、部署到 GitHub Pages（`.github/workflows/deploy.yml`）。
 任何一步失敗都不會部署，線上維持上一版。
+
+同一份流程也跑在 Frank 的 repo `FrankYeah/youwanttroupe`：那是給劇團看新版的預覽站 https://frankyeah.github.io/youwanttroupe/
+（網站掛在 `/youwanttroupe` 子路徑底下、整站不給收錄）。流程看 Pages 的網址自己判斷是正式站還是預覽站，不用改設定。
 
 ⚠️ 這段只在 repo 的 Settings → Pages → Source 是「GitHub Actions」時成立。還是「Deploy from a branch」的時候推到 `main`，
 GitHub 會直接把 `main` 根目錄（這份 README 與原始碼）當網站發出去。切換步驟與現況見 `../00-plan/MIGRATION-PLAN.md` 第八節。

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { nav } from "./nav";
 import { contact } from "@/content/site";
 import { IconClose, IconFacebook, IconInstagram, IconMenu, IconYoutube } from "./icons";
+import { withBase } from "@/lib/site";
 
 function withSlash(p: string) {
   return p.endsWith("/") ? p : `${p}/`;
@@ -25,7 +26,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-plate">
       <div className="mx-auto flex h-(--header-h) max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="慾望劇團 You Want Troupe 首頁">
-          <img src="/logo.png" alt="" width={480} height={334} className="h-9 w-auto lg:h-11" />
+          <img src={withBase("/logo.png")} alt="" width={480} height={334} className="h-9 w-auto lg:h-11" />
           <span className="hidden font-num text-xl font-bold tracking-wide text-paper sm:block">You Want Troupe</span>
         </Link>
 
@@ -61,7 +62,7 @@ export function Header() {
       <dialog ref={menu} aria-label="選單" className="m-0 h-dvh w-screen bg-plate p-0 text-paper backdrop:bg-plate lg:hidden">
         <div className="flex h-full flex-col px-4 sm:px-6">
           <div className="flex h-(--header-h) items-center justify-between">
-            <img src="/logo.png" alt="" width={480} height={334} className="h-9 w-auto" />
+            <img src={withBase("/logo.png")} alt="" width={480} height={334} className="h-9 w-auto" />
             <button type="button" onClick={() => menu.current?.close()} className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold">
               <IconClose className="size-6" />
               關閉

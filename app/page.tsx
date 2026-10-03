@@ -3,6 +3,7 @@ import { categories } from "@/content/categories";
 import { intro, timeline } from "@/content/site";
 import { latestWorks, worksIn } from "@/lib/works";
 import { Hero } from "@/components/home/Hero";
+import { StoryVideo } from "@/components/home/StoryVideo";
 import { Picture } from "@/components/ui/Picture";
 import { SectionTitle } from "@/components/ui/PageTitle";
 import { WorkCard } from "@/components/works/WorkCard";
@@ -18,6 +19,14 @@ export default function Home() {
     <>
       <OrganizationJsonLd />
       <Hero />
+
+      {/* 劇團歷程短片（2026-10-03 Frank 定案放開場下面）：捲到才載入、靜音自動播放，桌機橫式、手機直式 */}
+      <section className="wrap mt-20 lg:mt-28" aria-labelledby="story">
+        <SectionTitle id="story" title="一分鐘認識慾望" en="Story" />
+        <div className="mt-8">
+          <StoryVideo />
+        </div>
+      </section>
 
       {/* 簡介第一段 */}
       <section className="wrap mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12">

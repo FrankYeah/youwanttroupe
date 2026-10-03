@@ -2,6 +2,7 @@ import Link from "next/link";
 import { nav } from "./nav";
 import { contact } from "@/content/site";
 import { IconFacebook, IconInstagram, IconYoutube } from "./icons";
+import { withBase } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ export function Footer() {
     <footer className="mt-24 border-t border-line bg-plate-2 lg:mt-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-8">
         <div className="md:col-span-5">
-          <img src="/logo.png" alt="慾望劇團" width={480} height={334} className="h-14 w-auto" />
+          <img src={withBase("/logo.png")} alt="慾望劇團" width={480} height={334} className="h-14 w-auto" />
           <p className="mt-5 max-w-sm font-display text-lg font-bold leading-relaxed">用戲劇拉近人與人之間的距離，並傳遞愛與感動。</p>
           <p className="mt-2 text-sm text-ash">2004 年成立於基隆的現代戲劇劇團</p>
         </div>
