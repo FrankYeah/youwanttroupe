@@ -86,7 +86,7 @@ export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
             <p className="font-num text-lg font-semibold tracking-wide" aria-live="polite">
               {index + 1} / {n}
             </p>
-            <button type="button" onClick={() => box.current?.close()} className="flex items-center gap-2 px-2 py-2 text-base font-bold" autoFocus>
+            <button type="button" onClick={() => box.current?.close()} className="flex items-center gap-2 px-2 py-2 text-base font-bold transition-colors hover:text-peach" autoFocus>
               <IconClose className="size-6" />
               關閉
             </button>

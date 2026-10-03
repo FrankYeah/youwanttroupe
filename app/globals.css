@@ -73,6 +73,13 @@
     color: var(--color-plate);
   }
 
+  /* 可以按的東西一律是手指游標。Tailwind v4 拿掉了 v3 替按鈕加的 cursor: pointer，
+     瀏覽器預設是箭頭，劇照縮圖、燈箱的上一張下一張、影片播放鈕滑上去都像不能按（2026-10-04 Frank 回報） */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-peach);
     outline-offset: 3px;

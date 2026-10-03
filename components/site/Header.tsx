@@ -50,7 +50,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => menu.current?.showModal()}
-          className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold lg:hidden"
+          className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold transition-colors hover:text-peach lg:hidden"
           aria-haspopup="dialog"
         >
           <IconMenu className="size-6" />
@@ -63,7 +63,7 @@ export function Header() {
         <div className="flex h-full flex-col px-4 sm:px-6">
           <div className="flex h-(--header-h) items-center justify-between">
             <img src={withBase("/logo.png")} alt="" width={480} height={334} className="h-9 w-auto" />
-            <button type="button" onClick={() => menu.current?.close()} className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold">
+            <button type="button" onClick={() => menu.current?.close()} className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold transition-colors hover:text-peach">
               <IconClose className="size-6" />
               關閉
             </button>
