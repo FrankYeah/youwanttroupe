@@ -1,0 +1,21 @@
+# 套件
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# 其他
+.DS_Store
+*.pem
+npm-debug.log*
+
+# 環境變數
+.env*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# wrangler（Cloudflare 部署工具）的本機快取
+/.wrangler/

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/*
+ * 慾望劇團 You Want Troupe 官網
+ *
+ * 設計概念「剪紙與舞台光」：logo 是黑色剪紙字壓在紅→橘→蜜桃的漸層上。
+ * 全站是黑色的舞台，漸層只出現在「光」的位置（首頁開場），
+ * 照片直角裁切、不加圓角，跟剪紙的直線切口一致。設計說明見 ../00-plan/DESIGN.md。
+ *
+ * ⚠️ 自己寫的樣式一律放進 @layer base／components。Tailwind v4 的 class 都在 layer 裡，
+ *    沒有分層的規則不管權重多低都會蓋掉它們（第一版的 img { height: auto } 就讓 h-9 失效、logo 變巨大）。
+ */
+@theme {
+  /* 色票：全部從 logo 與舊站量來 */
+  --color-plate: #120c0a; /* 剪紙黑：logo 的 #080404 在螢幕上略提亮，大面積才不刺眼 */
+  --color-plate-2: #1d1613; /* 浮起的面 */
+  --color-line: #3b2e28; /* 分隔線 */
+  --color-ember: #ba3420; /* logo 漸層頂端的紅（實測） */
+  --color-flame: #e06941; /* 舊站主色 */
+  --color-peach: #f6b272; /* logo 漸層底端（實測） */
+  --color-paper: #f7f3dc; /* 舊站米白：暗底上的主要文字、票根的紙 */
+  --color-ash: #b9ab9c; /* 暗底上的次要文字 */
+
+  /* 字體：內文先用系統的蘋方（蘋果裝置免下載），標題一律用思源黑體的粗體，品牌感才一致 */
+  --font-sans: "PingFang TC", var(--font-noto-sans-tc), "Microsoft JhengHei", sans-serif;
+  --font-display: var(--font-noto-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  /* 年份與英文：窄體 Big Shoulders；大數字用它的 Stencil（模板鏤空）版，跟 logo 的剪紙字同一個語彙 */
+  --font-num: var(--font-big-shoulders), var(--font-noto-sans-tc), sans-serif;
+  --font-stencil: var(--font-big-shoulders-stencil), var(--font-big-shoulders), sans-serif;
+}
+
+@layer base {
+  :root {
+    --stage-light: linear-gradient(180deg, #ba3420 0%, #cd4d2c 32%, #e06941 58%, #f6b272 100%);
+    --header-h: 4rem;
+    color-scheme: dark;
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 4.75rem;
+    }
+  }
+
+  html {
+    background: var(--color-plate);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-plate);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+
+    /* 中文斷行斷在標點之後（全域規範）。手機關掉，見下 */
+    word-break: keep-all;
+    overflow-wrap: anywhere; /* 安全閥，不可以寫 break-word：會在 Safari 把整段中文裁掉 */
+    text-wrap: pretty;
+  }
+  @media (max-width: 640px) {
+    body {
+      word-break: normal; /* 手機一行只有二十出頭個字，keep-all 會把標點擠到行首 */
+    }
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: var(--color-plate);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-peach);
+    outline-offset: 3px;
+  }
+
+  /* 開啟燈箱或手機選單時，背後的頁面不捲動 */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  dialog {
+    max-width: none;
+    max-height: none;
+  }
+  dialog::backdrop {
+    background: rgb(18 12 10 / 0.94);
+  }
+}
+
+@layer components {
+  /* 桌機上的窄欄（卡片、票根）一串漢字比欄寬長時，keep-all 也會把句號擠到行首 */
+  .narrow-col {
+    word-break: normal;
+  }
+
+  /* 標題是短句：手機上也只在標點處斷行，劇名才不會從《》中間斷開（anywhere 是太長時的安全閥） */
+  .title-keep {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* 內文連結：底線用品牌橘，滑過變亮 */
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-flame);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .text-link:hover {
+    color: var(--color-peach);
+  }
+
+  /* ── 首頁開場：燈亮 ── */
+  .hero-light {
+    animation: lights-up 1.4s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+  .hero-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em; /* 粗體字的下緣不要被 overflow 切到 */
+  }
+  .hero-line > span {
+    display: block;
+    animation: line-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+
+  /* ── 票根：演出歷程。左右兩個半圓缺口＋撕線 ── */
+  .ticket {
+    --notch: 0.75rem;
+    background: var(--color-paper);
+    color: var(--color-plate);
+    -webkit-mask:
+      radial-gradient(circle at 0 var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle at 0 var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
+      radial-gradient(circle at 100% var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+  }
+  .ticket-tear {
+    border-top: 2px dashed rgb(18 12 10 / 0.3);
+  }
+}
+
+@keyframes lights-up {
+  from {
+    opacity: 0;
+    filter: brightness(0.35);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+@keyframes line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 版心：全站內容的最大寬度與左右留白 */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}

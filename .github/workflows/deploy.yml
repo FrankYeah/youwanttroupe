@@ -1,0 +1,46 @@
+# 推到 main 就自動建置並部署到 GitHub Pages（youwanttroupe.com）。
+# ⚠️ 要先在 repo 的 Settings → Pages 把 Source 改成「GitHub Actions」才會生效；
+#    自訂網域照舊設在同一頁，網域本身（GoDaddy 的 DNS）不用動。
+# 建置或檢查（npm run verify）任何一步失敗都不會部署，線上維持上一版。
+name: 部署網站
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run verify
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
