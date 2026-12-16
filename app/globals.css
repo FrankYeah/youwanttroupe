@@ -22,16 +22,25 @@
   --color-ash: #b9ab9c; /* 暗底上的次要文字 */
 
   /* 字體：內文先用系統的蘋方（蘋果裝置免下載），標題一律用思源黑體的粗體，品牌感才一致 */
-  --font-sans: "PingFang TC", var(--font-noto-sans-tc), "Microsoft JhengHei", sans-serif;
-  --font-display: var(--font-noto-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-sans:
+    "PingFang TC", var(--font-noto-sans-tc), "Microsoft JhengHei", sans-serif;
+  --font-display:
+    var(--font-noto-sans-tc), "PingFang TC", "Microsoft JhengHei", sans-serif;
   /* 年份與英文：窄體 Big Shoulders；大數字用它的 Stencil（模板鏤空）版，跟 logo 的剪紙字同一個語彙 */
   --font-num: var(--font-big-shoulders), var(--font-noto-sans-tc), sans-serif;
-  --font-stencil: var(--font-big-shoulders-stencil), var(--font-big-shoulders), sans-serif;
+  --font-stencil:
+    var(--font-big-shoulders-stencil), var(--font-big-shoulders), sans-serif;
 }
 
 @layer base {
   :root {
-    --stage-light: linear-gradient(180deg, #ba3420 0%, #cd4d2c 32%, #e06941 58%, #f6b272 100%);
+    --stage-light: linear-gradient(
+      180deg,
+      #ba3420 0%,
+      #cd4d2c 32%,
+      #e06941 58%,
+      #f6b272 100%
+    );
     --header-h: 4rem;
     color-scheme: dark;
   }
@@ -52,7 +61,7 @@
     background: var(--color-plate);
     color: var(--color-paper);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem; /* 2026-12 劇團要求字級收小、層級更清楚：內文 16px，標題見 PageTitle／SectionTitle */
     line-height: 1.85;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
@@ -99,6 +108,34 @@
   }
 }
 
+@layer base {
+  /* 英文模式（Google 網站翻譯，見 components/site/LangSwitch.tsx）：藏掉 Google 塞在頁面最上方的工具列與滑過提示，頁面不要被往下推 */
+  .en-only {
+    display: none;
+  }
+  html.lang-en .en-only {
+    display: inline;
+  }
+  html.lang-en .zh-only {
+    display: none;
+  }
+  html.lang-en body {
+    top: 0 !important;
+    position: static !important;
+  }
+  html.lang-en iframe.skiptranslate,
+  html.lang-en .goog-te-banner-frame,
+  html.lang-en #goog-gt-tt,
+  html.lang-en .goog-te-balloon-frame,
+  html.lang-en .goog-tooltip {
+    display: none !important;
+  }
+  html.lang-en .goog-text-highlight {
+    background: none !important;
+    box-shadow: none !important;
+  }
+}
+
 @layer components {
   /* 桌機上的窄欄（卡片、票根）一串漢字比欄寬長時，keep-all 也會把句號擠到行首 */
   .narrow-col {
@@ -142,11 +179,31 @@
     background: var(--color-paper);
     color: var(--color-plate);
     -webkit-mask:
-      radial-gradient(circle at 0 var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
-      radial-gradient(circle at 100% var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+      radial-gradient(
+          circle at 0 var(--notch-y, 4.25rem),
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        left / 51% 100% no-repeat,
+      radial-gradient(
+          circle at 100% var(--notch-y, 4.25rem),
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        right / 51% 100% no-repeat;
     mask:
-      radial-gradient(circle at 0 var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) left / 51% 100% no-repeat,
-      radial-gradient(circle at 100% var(--notch-y, 4.25rem), transparent var(--notch), #000 calc(var(--notch) + 0.5px)) right / 51% 100% no-repeat;
+      radial-gradient(
+          circle at 0 var(--notch-y, 4.25rem),
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        left / 51% 100% no-repeat,
+      radial-gradient(
+          circle at 100% var(--notch-y, 4.25rem),
+          transparent var(--notch),
+          #000 calc(var(--notch) + 0.5px)
+        )
+        right / 51% 100% no-repeat;
   }
   .ticket-tear {
     border-top: 2px dashed rgb(18 12 10 / 0.3);
@@ -192,6 +249,6 @@
     padding-inline: 1.5rem;
   }
   @media (width >= 64rem) {
-    padding-inline: 2rem;
+    padding-inline: 3rem;
   }
 }

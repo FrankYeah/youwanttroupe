@@ -1,5 +1,5 @@
 import type { Img } from "@/lib/types";
-import { ik, srcSet } from "@/lib/ik";
+import { imgSrc, srcSet } from "@/lib/ik";
 
 type Props = {
   img: Img;
@@ -16,7 +16,7 @@ type Props = {
 export function Picture({ img, alt, sizes, className, priority, max }: Props) {
   return (
     <img
-      src={ik(img.src, Math.min(img.w, 960))}
+      src={imgSrc(img, 960)}
       srcSet={srcSet(img, max)}
       sizes={sizes}
       width={img.w}

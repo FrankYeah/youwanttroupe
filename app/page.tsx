@@ -1,94 +1,97 @@
 import Link from "next/link";
-import { categories } from "@/content/categories";
-import { intro, timeline } from "@/content/site";
-import { latestWorks, worksIn } from "@/lib/works";
+import { timeline } from "@/content/site";
+import { featured } from "@/content/home";
+import { getCategory } from "@/content/categories";
+import { getWork, workHref, yearLabel } from "@/lib/works";
+import type { Work } from "@/lib/types";
 import { Hero } from "@/components/home/Hero";
 import { StoryVideo } from "@/components/home/StoryVideo";
 import { Picture } from "@/components/ui/Picture";
 import { SectionTitle } from "@/components/ui/PageTitle";
-import { WorkCard } from "@/components/works/WorkCard";
 import { Timeline } from "@/components/site/Timeline";
 import { ContactLinks, SocialLinks } from "@/components/site/ContactLinks";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
 
-const moreLink = "inline-flex items-center gap-2 border-b-2 border-flame pb-1 text-base font-bold hover:text-peach";
+// 首頁五個區塊（2026-12-16 劇團定案）：主視覺、一分鐘認識慾望、精選代表作、慾望年表摘要、聯絡合作。
+// 原本的「慾望作品」（分類與作品數字）與「近期作品」兩區拿掉，由精選代表作取代；作品數字也一併拿掉。
+
+const moreLink = "inline-flex items-center gap-2 border-b border-flame pb-1 font-bold transition-colors hover:text-peach";
+
+function featuredWorks(): Work[] {
+  return featured.map((slug) => {
+    const w = getWork(slug);
+    if (!w) throw new Error(`首頁精選代表作找不到作品：${slug}（content/home.ts 的 featured）`);
+    return w;
+  });
+}
+
+/** 精選代表作：第一件放大，其餘兩欄 */
+function FeaturedCard({ work: w, lead = false }: { work: Work; lead?: boolean }) {
+  const c = getCategory(w.category);
+  return (
+    <Link href={workHref(w)} className={`group block ${lead ? "lg:grid lg:grid-cols-12 lg:items-end lg:gap-10" : ""}`}>
+      <div className={`overflow-hidden bg-plate-2 ${lead ? "aspect-[16/10] lg:col-span-8" : "aspect-[3/2]"}`}>
+        <Picture
+          img={w.cover}
+          alt=""
+          sizes={lead ? "(min-width: 1024px) 60vw, 92vw" : "(min-width: 1024px) 45vw, 92vw"}
+          max={lead ? 1600 : 1280}
+          className="size-full object-cover object-[center_30%] transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+        />
+      </div>
+      <div className={`narrow-col mt-4 ${lead ? "lg:col-span-4 lg:mt-0 lg:pb-2" : ""}`}>
+        <p className="flex flex-wrap items-baseline gap-x-3 text-[0.8125rem] tracking-wide text-ash">
+          <span className="font-num text-[0.9375rem] font-semibold">{yearLabel(w)}</span>
+          <span>{c?.label}</span>
+        </p>
+        {w.kicker && <p className="mt-1 text-[0.8125rem] text-ash">{w.kicker}</p>}
+        <h3 className={`title-keep mt-1 leading-snug font-bold transition-colors group-hover:text-peach ${lead ? "text-[clamp(1.25rem,2vw,1.625rem)]" : "text-[1.0625rem]"}`}>{w.title}</h3>
+        {w.byline && <p className="mt-1 text-[0.8125rem] text-ash">{w.byline}</p>}
+        <p className="mt-3 flex flex-wrap gap-x-2 text-[0.8125rem] text-ash">
+          {w.tags.map((t) => (
+            <span key={t}>#{t}</span>
+          ))}
+        </p>
+      </div>
+    </Link>
+  );
+}
 
 export default function Home() {
-  const latest = latestWorks(6);
+  const [lead, ...rest] = featuredWorks();
   return (
     <>
       <OrganizationJsonLd />
       <Hero />
 
       {/* 劇團歷程短片（2026-10-03 Frank 定案放開場下面）：捲到才載入、靜音自動播放，桌機橫式、手機直式 */}
-      <section className="wrap mt-20 lg:mt-28" aria-labelledby="story">
+      <section className="wrap mt-24 lg:mt-36" aria-labelledby="story">
         <SectionTitle id="story" title="一分鐘認識慾望" en="Story" />
         <div className="mt-8">
           <StoryVideo />
         </div>
       </section>
 
-      {/* 簡介第一段 */}
-      <section className="wrap mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12">
-        <p className="font-display text-[clamp(1.3rem,2.4vw,1.85rem)] leading-[1.75] font-bold lg:col-span-9">{intro[0]}</p>
-        <div className="lg:col-span-3 lg:flex lg:items-end lg:justify-end">
-          <Link href="/about/" className={moreLink}>
-            認識慾望
-          </Link>
-        </div>
-      </section>
-
-      {/* 三大分類：舊站要點兩層、按鈕上沒有任何說明，這裡一次列出說明、數量與代表照片 */}
-      <section className="wrap mt-24 lg:mt-32" aria-labelledby="works-index">
-        <SectionTitle id="works-index" title="慾望作品" en="Works" />
-        <ul className="mt-8 border-t border-line">
-          {categories.map((c) => {
-            const count = worksIn(c.key).length;
-            const thumbs = latestWorks(3, (w) => w.category === c.key);
-            return (
-              <li key={c.key} className="border-b border-line">
-                <Link href={`/works/${c.key}/`} className="group grid gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10">
-                  <div className="lg:col-span-3">
-                    <p className="font-display text-[clamp(2rem,4vw,3.25rem)] leading-tight font-black transition-colors group-hover:text-peach">{c.label}</p>
-                    <p className="font-num text-lg font-semibold tracking-wide text-ash">{c.en}</p>
-                  </div>
-                  <div className="narrow-col lg:col-span-4">
-                    <p className="leading-relaxed text-ash">{c.intro}</p>
-                    <p className="mt-2 font-bold">
-                      <span className="font-num text-2xl text-flame">{count}</span> 個作品
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 lg:col-span-5">
-                    {thumbs.map((w) => (
-                      <div key={w.slug} className="aspect-[4/3] overflow-hidden bg-plate-2">
-                        <Picture img={w.cover} alt="" sizes="(min-width: 1024px) 13vw, 30vw" max={540} className="size-full object-cover" />
-                      </div>
-                    ))}
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="wrap mt-24 lg:mt-32" aria-labelledby="latest">
+      <section className="wrap mt-28 lg:mt-40" aria-labelledby="featured">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle id="latest" title="近期作品" en="Latest" />
+          <SectionTitle id="featured" title="精選代表作" en="Selected Works" />
           <Link href="/works/" className={moreLink}>
-            看全部作品
+            瀏覽全部作品
           </Link>
         </div>
-        <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {latest.map((w) => (
-            <li key={`${w.category}/${w.slug}`}>
-              <WorkCard work={w} showCategory />
+        <div className="mt-10">
+          <FeaturedCard work={lead} lead />
+        </div>
+        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {rest.map((w) => (
+            <li key={w.slug}>
+              <FeaturedCard work={w} />
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="wrap mt-24 lg:mt-32" aria-labelledby="timeline-teaser">
+      <section className="wrap mt-28 lg:mt-40" aria-labelledby="timeline-teaser">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle id="timeline-teaser" title="慾望年表" en="Since 2004" />
           <Link href="/about/#timeline" className={moreLink}>
@@ -100,11 +103,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap mt-24 lg:mt-32" aria-labelledby="contact-home">
-        <div className="grid gap-10 border-t-4 border-flame pt-10 lg:grid-cols-12">
+      <section className="wrap mt-28 lg:mt-40" aria-labelledby="contact-home">
+        <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionTitle id="contact-home" title="聯絡慾望" en="Contact" />
-            <p className="mt-4 text-lg leading-relaxed text-ash">演出邀約、課程合作，歡迎來電或來信。</p>
+            <SectionTitle id="contact-home" title="聯絡合作" en="Contact" />
+            <p className="mt-4 leading-relaxed text-ash">節目邀演、委託製作、課程與工作坊合作，歡迎來電或來信。</p>
           </div>
           <div className="space-y-8 lg:col-span-7">
             <ContactLinks />

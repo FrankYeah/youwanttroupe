@@ -8,10 +8,11 @@
 //      漏了前綴的圖片或字型在預覽站上會安靜地壞掉（本機 npm run dev 是根目錄，看不出來）
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const OUT = new URL("../out/", import.meta.url).pathname;
+const OUT = fileURLToPath(new URL("../out/", import.meta.url)); // 不用 .pathname：路徑有中文時那是百分比編碼，每個檔案都會判成不存在
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""; // 正式站是空字串
-const EXPECT_WORKS = 83; // 作品數，新增作品時一起改
+const EXPECT_WORKS = 94; // 作品數，新增作品時一起改（2026-12-16：83 件刪 2 件大溪大禧、加 13 件 2026 作品）
 let finished = false;
 process.on("exit", () => {
   if (!finished) {
@@ -38,15 +39,14 @@ function fileFor(urlPath) {
 }
 
 // 1. 必要檔案
-for (const f of ["index.html", "404.html", "about/index.html", "team/index.html", "works/index.html", "contact/index.html", "works/original/index.html", "works/activity/index.html", "works/education/index.html", "sitemap.xml", "robots.txt", "CNAME", ".nojekyll", "favicon.ico", "icon.png", "apple-touch-icon.png", "og.jpg", "logo.png", "video/story-wide.mp4", "video/story-tall.mp4", "video/story-wide-poster.webp", "video/story-tall-poster.webp"]) {
+for (const f of ["index.html", "404.html", "about/index.html", "team/index.html", "works/index.html", "contact/index.html", "works/original/index.html", "works/showcase/index.html", "works/education/index.html", "works/brand/index.html", "sitemap.xml", "robots.txt", "CNAME", ".nojekyll", "favicon.ico", "icon.png", "apple-touch-icon.png", "og.jpg", "logo.png", "video/story-wide.mp4", "video/story-tall.mp4", "video/story-wide-poster.webp", "video/story-tall-poster.webp"]) {
   if (!existsSync(join(OUT, f))) fail(`少了 ${f}`);
 }
 if (existsSync(join(OUT, "CNAME")) && readFileSync(join(OUT, "CNAME"), "utf8").trim() !== "youwanttroupe.com") fail("CNAME 內容不是 youwanttroupe.com");
 
 // 2. 作品頁數量
-const workPages = ["original", "activity", "education"].flatMap((c) =>
-  readdirSync(join(OUT, "works", c)).filter((d) => existsSync(join(OUT, "works", c, d, "index.html"))),
-);
+const CATEGORY_DIRS = new Set(["original", "showcase", "education", "brand"]);
+const workPages = readdirSync(join(OUT, "works")).filter((d) => !CATEGORY_DIRS.has(d) && existsSync(join(OUT, "works", d, "index.html")));
 if (workPages.length !== EXPECT_WORKS) fail(`作品頁有 ${workPages.length} 頁，預期 ${EXPECT_WORKS} 頁`);
 const sitemap = readFileSync(join(OUT, "sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>https:\/\/youwanttroupe\.com([^<]*)<\/loc>/g)].map((m) => m[1]);

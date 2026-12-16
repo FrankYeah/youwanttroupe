@@ -7,6 +7,8 @@ import { nav } from "./nav";
 import { contact } from "@/content/site";
 import { IconClose, IconFacebook, IconInstagram, IconMenu, IconYoutube } from "./icons";
 import { withBase } from "@/lib/site";
+import { LangSwitch } from "./LangSwitch";
+import { Bi } from "@/components/ui/Bi";
 
 function withSlash(p: string) {
   return p.endsWith("/") ? p : `${p}/`;
@@ -27,35 +29,43 @@ export function Header() {
       <div className="mx-auto flex h-(--header-h) max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="慾望劇團 You Want Troupe 首頁">
           <img src={withBase("/logo.png")} alt="" width={480} height={334} className="h-9 w-auto lg:h-11" />
-          <span className="hidden font-num text-xl font-bold tracking-wide text-paper sm:block">You Want Troupe</span>
+          <span translate="no" className="notranslate hidden font-num text-xl font-bold tracking-wide text-paper sm:block">
+            You Want Troupe
+          </span>
         </Link>
 
         <nav aria-label="主選單" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+          <ul className="flex items-center gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="relative block py-2 text-base font-bold tracking-wider text-paper transition-colors hover:text-peach aria-[current=page]:text-peach"
+                  className="relative block py-2 text-[0.9375rem] font-bold tracking-wider text-paper transition-colors hover:text-peach aria-[current=page]:text-peach"
                 >
-                  {item.label}
+                  <Bi zh={item.label} en={item.en} />
                   {isActive(item.href) && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-flame" aria-hidden="true" />}
                 </Link>
               </li>
             ))}
+            <li>
+              <LangSwitch />
+            </li>
           </ul>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => menu.current?.showModal()}
-          className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold transition-colors hover:text-peach lg:hidden"
-          aria-haspopup="dialog"
-        >
-          <IconMenu className="size-6" />
-          選單
-        </button>
+        <div className="flex items-center gap-3 lg:hidden">
+          <LangSwitch />
+          <button
+            type="button"
+            onClick={() => menu.current?.showModal()}
+            className="-mr-2 flex items-center gap-2 px-2 py-2 text-base font-bold transition-colors hover:text-peach"
+            aria-haspopup="dialog"
+          >
+            <IconMenu className="size-6" />
+            選單
+          </button>
+        </div>
       </div>
 
       {/* 手機選單：原生 dialog 在最上層渲染，祖先元素的 transform／濾鏡壓不扁它，Esc 也能直接關 */}
@@ -72,8 +82,8 @@ export function Header() {
             <ul className="space-y-1">
               <li>
                 <Link href="/" className="flex items-baseline gap-3 py-3 font-display text-4xl font-black" onClick={() => menu.current?.close()}>
-                  首頁
-                  <span className="font-num text-lg font-semibold text-ash">Home</span>
+                  <Bi zh="首頁" en="Home" />
+                  <span className="zh-only font-num text-lg font-semibold text-ash">Home</span>
                 </Link>
               </li>
               {nav.map((item) => (
@@ -84,8 +94,8 @@ export function Header() {
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className="flex items-baseline gap-3 py-3 font-display text-4xl font-black aria-[current=page]:text-peach"
                   >
-                    {item.label}
-                    <span className="font-num text-lg font-semibold text-ash">{item.en}</span>
+                    <Bi zh={item.label} en={item.en} />
+                    <span className="zh-only font-num text-lg font-semibold text-ash">{item.en}</span>
                   </Link>
                 </li>
               ))}
@@ -105,7 +115,9 @@ export function Header() {
             </div>
             <p className="mt-4">
               <a href={`tel:${contact.phone.replace(/-/g, "")}`}>{contact.phone}</a>
-              <span className="mx-2" aria-hidden="true">｜</span>
+              <span className="mx-2" aria-hidden="true">
+                ｜
+              </span>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </p>
           </div>

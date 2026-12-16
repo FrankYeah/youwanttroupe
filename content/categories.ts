@@ -1,12 +1,15 @@
-import type { CategoryKey, SubKey } from "@/lib/types";
+import type { CategoryKey, Tag } from "@/lib/types";
 
-// 作品分類。分類名稱照舊站；intro 是新站加的一句說明，改寫自舊站首頁簡介（不是原句，列在 00-plan/MIGRATION-PLAN.md「新加的文字」給客戶確認）。
+// 四大業務分類與作品標籤。名稱、介紹文字一字不改照劇團 2026-12-16 交來的 Excel（工作表「業務分類與標籤定義」的「網頁顯示介紹文字」欄）；
+// 「判斷標準」那一欄是劇團內部分類用的，不上網頁，抄在 rule 裡給之後新增作品的人對照。
+// 改分類或標籤的名字之前先想清楚：網址 /works/<key>/ 用的是 key，名字可以改；標籤名字同時是 ?tag= 的值。
+
 export type Category = {
   key: CategoryKey;
   label: string;
   en: string;
   intro: string;
-  subs: { key: SubKey; label: string }[];
+  rule: string;
 };
 
 export const categories: Category[] = [
@@ -14,31 +17,117 @@ export const categories: Category[] = [
     key: "original",
     label: "原創作品",
     en: "Original Works",
-    intro: "結合地方文化的原創作品，以田野調查方法採集編創。",
-    subs: [
-      { key: "local", label: "在地作品" },
-      { key: "youth", label: "青少年作品" },
-      { key: "family", label: "親子作品" },
-    ],
+    intro: "從田野採集出發，把聽見的故事、看見的生活寫成原創劇本。",
+    rule: "以發展可獨立辨識的戲劇作品為主要目的，有原創文本或明確編創概念；讀劇、重演、改編及受委託創作皆可。若核心是為特定活動或場域設計體驗，即使含原創內容，也優先列「多元展演」。不以規模或是否售票判斷。",
   },
   {
-    key: "activity",
-    label: "活動演出",
-    en: "Events",
-    intro: "環境劇場、移動式走讀、聲音劇場、實境解謎，各種形式的演出都在狩獵範圍。",
-    subs: [{ key: "events", label: "活動演出" }],
+    key: "showcase",
+    label: "多元展演",
+    en: "Site-specific & Collaborations",
+    intro: "戲劇可以在老街、廟埕和展覽現場發生。慾望和不同領域的夥伴合作，讓觀眾在行走、聆聽與互動中遇見故事。",
+    rule: "主要為節慶、展覽、特定場域或合作計畫設計觀演體驗，如走讀、定點短戲、角色互動與跨界展演。受邀本身不決定主分類；仍看作品是為活動而設計，或是可獨立成立的戲劇製作。",
   },
   {
     key: "education",
     label: "戲劇培育",
     en: "Drama Education",
-    intro: "長期耕耘推廣戲劇，在兒童、青少年、社區各年齡層都有教育行動。",
-    subs: [
-      { key: "workshop", label: "戲劇工作坊" },
-      { key: "youth", label: "青少年" },
-      { key: "child", label: "兒童戲劇營" },
-      { key: "community", label: "社區推廣" },
-    ],
+    intro: "從第一次玩戲劇，到排練、創作或帶領一堂課，慾望透過營隊、工作坊與培訓，陪孩子、青年與大人找到參與劇場的方式。",
+    rule: "主要目的為戲劇學習、創作參與或人才培力，包括營隊、工作坊、師資培訓，以及以居民培力為主的社區計畫；即使有成果演出，仍看整體目的。若屬劇團正式品牌系列，優先列「劇團品牌」。",
+  },
+  {
+    key: "brand",
+    label: "劇團品牌",
+    en: "Signature Series",
+    intro: "慾望長期經營的社區劇場、青少年劇場等系列品牌",
+    rule: "列入慾望持續經營、有固定名稱與累積歷程的正式系列，目前以「社區劇場」和「青少年劇場」為主；正式成果也歸此類。依是否納入系列判斷，不只看觀眾年齡、參與族群或作品名稱。",
+  },
+];
+
+/** 標籤列的「全部作品」：清除標籤篩選用，不寫進個別作品 */
+export const allTagsIntro = "瀏覽作品與計畫，也可以用標籤找你想看的內容。";
+
+/** en：英文模式顯示的標籤名（介面字，不交給機器翻譯；Frank 2026-12 暫訂，劇團可以改） */
+export type TagDef = { name: Tag; en: string; intro: string; rule: string };
+
+// 陣列順序就是標籤列的排列順序（照 Excel）
+export const tags: TagDef[] = [
+  {
+    name: "舞台劇",
+    en: "Stage Plays",
+    intro: "從小劇場到大舞台，跟著演員走進一段故事。",
+    rule: "主要由演員在相對固定的觀演空間演出，以角色、表演與情節推進作品；不以場館或規模判斷。若朗讀或依路線移動才是核心，優先使用「讀劇演出」或「走讀劇場」。",
+  },
+  {
+    name: "兒童劇",
+    en: "Children's Theatre",
+    intro: "為孩子創作、也適合大人陪著看的戲。從好玩的角色和故事出發，一起想像、一起提問。",
+    rule: "以兒童為主要觀眾，依其理解與觀賞需求設計，可供親子共賞；可與「舞台劇」或「讀劇演出」並用。兒童參與的營隊、展覽或課程不因此加標。",
+  },
+  {
+    name: "走讀劇場",
+    en: "Walking Theatre",
+    intro: "跟著路線走進街區，讓沿途的角色與演出帶你認識地方。",
+    rule: "觀眾依策劃路線移動，且表演、角色或劇情與路線及場域有實質關聯。僅有文史解說、觀光行程或單一定點演出不算。",
+  },
+  {
+    name: "青少年劇場",
+    en: "Youth Theatre",
+    intro: "青少年從讀本、排練到創作與演出，在劇場裡練習用自己的方式說故事。",
+    rule: "限慾望正式「青少年劇場」系列及其成果。一般青少年營隊、外部戲劇節陪伴或青少年題材作品不自動適用；可另加「戲劇教育」「讀劇演出」等。",
+  },
+  {
+    name: "社區劇場",
+    en: "Community Theatre",
+    intro: "居民和劇團一起採集故事、排練，把熟悉的家鄉與生活帶上舞台。",
+    rule: "限慾望正式「社區劇場」系列及其成果。若為其他社區合作或地方培力計畫，依內容考慮「社造活動」或「戲劇教育」，不因名稱有「社區劇場」就直接掛標。",
+  },
+  {
+    name: "社造活動",
+    en: "Community Building",
+    intro: "用戲劇採集地方記憶、串起居民，讓社區一起說自己的故事。",
+    rule: "以地方議題、居民參與或社區連結為重要目標，且有記憶採集、共同創作、在地培力等實質安排。僅在社區辦演出、取材在地故事或進行一般導覽，不自動適用。",
+  },
+  {
+    name: "戲劇教育",
+    en: "Drama Education",
+    intro: "從肢體、聲音、即興到集體創作，透過遊戲與實作認識戲劇。",
+    rule: "有明確的戲劇學習目標與教學或練習安排，如表演訓練、共創、師資培力及成果展演。僅傳遞歷史、文化或宣導知識，不等於戲劇教育。",
+  },
+  {
+    name: "跨域合作",
+    en: "Interdisciplinary",
+    intro: "當戲劇遇上音樂、文學、展覽或其他專業，一起試出新的表演方式。",
+    rule: "戲劇與其他藝術、知識或專業領域有實質整合，並共同影響內容或觀演方式。場地支援、掛名、贊助或單純邀演不算；若同時具外部委託關係，可另加「邀演合作」。",
+  },
+  {
+    name: "讀劇演出",
+    en: "Staged Readings",
+    intro: "聽演員用聲音和節奏讀出劇本，在台詞之間想像人物與場景。",
+    rule: "以演員讀演劇本、聲音和文字推動作品，可搭配走位、燈光、音效或簡單道具。若完整舞台行動與調度是核心，優先使用「舞台劇」。",
+  },
+  {
+    name: "邀演合作",
+    en: "Commissions",
+    intro: "從受邀演出到為活動量身創作，看看慾望如何把故事帶到現場。",
+    rule: "外部單位明確邀請或委託劇團提供既有節目、客製展演、角色互動或專案活動。是否收費不影響；單純提供場地、贊助或自主主辦時有協力單位不算。",
+  },
+  {
+    name: "台語作品",
+    en: "Taiwanese-language Works",
+    intro: "聽台語在台詞、歌謠和日常對話裡，說出人物的心事與地方的故事。",
+    rule: "台語是主要演出語言，或是作品不可忽略的創作特色，如台語改編或用語言差異推進敘事。混合語言依台語在作品中的功能判斷；零星對白不算。",
+  },
+  {
+    name: "青銀共融",
+    en: "Intergenerational",
+    intro: "不同世代一起排戲、交換經驗，從彼此的故事找到新的看法。",
+    rule: "青年與高齡者之間有為交流而設計的共同參與、排練、演出或創作。共同創作可納入；僅跨齡觀眾、混齡名單或同場但無互動，不自動適用。",
+  },
+  {
+    name: "角色扮演",
+    en: "Role-play",
+    intro: "在街角遇見故事裡的人，也可能接下一個角色，親自走進情境。",
+    rule: "以化身特定角色並與觀眾或場域互動為主要體驗，如定點角色、街區情境演繹或觀眾入戲任務。一般舞台劇中演員飾演角色不因此加標；有規劃移動路線時可與「走讀劇場」並用。",
   },
 ];
 
@@ -46,6 +135,6 @@ export function getCategory(key: string): Category | undefined {
   return categories.find((c) => c.key === key);
 }
 
-export function subLabel(category: CategoryKey, sub: SubKey): string {
-  return getCategory(category)?.subs.find((s) => s.key === sub)?.label ?? "";
+export function getTag(name: string): TagDef | undefined {
+  return tags.find((t) => t.name === name);
 }

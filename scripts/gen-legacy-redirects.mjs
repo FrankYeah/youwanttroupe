@@ -10,18 +10,19 @@ export const LEGACY = {
   "groupPerson.html": "/team/",
   "projectAll.html": "/works/",
   "contactMap.html": "/contact/",
+  // 2026-12 分類改成四大業務分類（原創作品、多元展演、戲劇培育、劇團品牌）＋標籤，舊站的子分類頁對到最接近的新分類或標籤
   "originalProduct.html": "/works/original/",
-  "originalProductLocal.html": "/works/original/#local",
-  "originalProductYouth.html": "/works/original/#youth",
-  "originalProductParent.html": "/works/original/#family",
-  "activityAct.html": "/works/activity/",
+  "originalProductLocal.html": "/works/original/",
+  "originalProductYouth.html": "/works/original/",
+  "originalProductParent.html": "/works/?tag=%E5%85%92%E7%AB%A5%E5%8A%87", // 親子作品 → 兒童劇
+  "activityAct.html": "/works/showcase/",
   "dramaTeach.html": "/works/education/",
-  "dramaTeachChild.html": "/works/education/#child",
-  "dramaTeachYouth.html": "/works/education/#youth",
-  "dramaTeachCommunity.html": "/works/education/#community",
-  "dramaTeachWorkshop.html": "/works/education/#workshop",
+  "dramaTeachChild.html": "/works/education/",
+  "dramaTeachYouth.html": "/works/?tag=%E9%9D%92%E5%B0%91%E5%B9%B4%E5%8A%87%E5%A0%B4", // 青少年 → 青少年劇場
+  "dramaTeachCommunity.html": "/works/?tag=%E7%A4%BE%E5%8D%80%E5%8A%87%E5%A0%B4", // 社區推廣 → 社區劇場
+  "dramaTeachWorkshop.html": "/works/education/",
   // 舊站的「最新消息」頁：2020 年 12 月慾望之夜的公告，選單早就拿掉了，新站對應的是那場活動的作品頁
-  "newMessage.html": "/works/activity/youwant-night-2/",
+  "newMessage.html": "/works/youwant-night-2/",
 };
 
 // "/team/" → "team/"

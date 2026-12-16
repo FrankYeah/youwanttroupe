@@ -22,8 +22,12 @@ export function RichText({ text, className = "" }: { text: string; className?: s
   return (
     <div className={`space-y-6 ${className}`}>
       {parseBlocks(text).map((b, i) =>
-        b.kind === "credits" ? (
-          <dl key={i} className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-5 gap-y-1.5 border-l-2 border-flame pl-4 text-[0.98rem] leading-relaxed">
+        b.kind === "heading" ? (
+          <h3 key={i} className="!mt-10 border-t border-line pt-5 text-[0.9375rem] font-bold tracking-wide text-peach first:!mt-0">
+            {b.text}
+          </h3>
+        ) : b.kind === "credits" ? (
+          <dl key={i} className="grid grid-cols-[minmax(0,auto)_1fr] gap-x-5 gap-y-1.5 text-[0.9375rem] leading-relaxed">
             {b.rows.map((r, j) => (
               <Fragment key={j}>
                 <dt className="text-ash">{r.role}</dt>

@@ -18,7 +18,12 @@
   用 `NEXT_PUBLIC_BASE_PATH=/youwanttroupe SITE_PREVIEW=1 SITE_DEPLOY_URL=https://frankyeah.github.io/youwanttroupe` 建置後 `npm run verify` 會擋；
   本機要開子路徑的版本，用根目錄 `.claude/launch.json` 的 `youwant-subpath`（http://localhost:4174/youwanttroupe/）。
 - 首頁短片（`components/home/StoryVideo.tsx`）：桌機只載橫式、手機只載直式，捲到才下載。原始檔、每一句的出處在 `../video/README.md`。
-- 圖片全在客戶的 ImageKit。**網址一定要經過 `lib/ik.ts` 加 `tr=w-…`**：超過約 2500 萬像素的原圖，不帶轉換參數會回 400。
+- 圖片：舊站搬來的在客戶的 ImageKit，**網址一定要經過 `lib/ik.ts` 加 `tr=w-…`**：超過約 2500 萬像素的原圖，不帶轉換參數會回 400。
+  2026 年的新作品照片沒有 ImageKit 的上傳權限，放在 `public/photos/<slug>/`（800、1600 兩個寬度的 WebP），資料寫 `/photos/<slug>/01.webp`，`lib/ik.ts` 會換成實際檔名並加 `withBase()`。
+- 分類（2026-12-16 劇團定案）：四大業務分類 original／showcase／education／brand＋13 個標籤，定義與介紹文字在 `content/categories.ts`（劇團原文）。
+  作品網址是 `/works/<slug>/`（不帶分類），`app/works/[key]/` 同時產分類頁與作品頁。
+- 英文切換（`components/site/LangSwitch.tsx`）是 Google 網站翻譯，會改寫頁面的文字節點：**會變動的介面只能切 `hidden`，不要改字或卸載**（見 `WorksBrowser`），
+  介面固定字用 `components/ui/Bi.tsx` 給中英兩份，英文模式下站內連結整頁重新載入。
 - 自己寫的 CSS 一律放進 `@layer base`／`@layer components`。沒分層的規則會蓋掉所有 Tailwind class（第一版的 `img { height:auto }` 讓 logo 變巨大）。
 - 中文斷行照全域規範（`body` 的 keep-all、手機關掉）；標題用 `.title-keep`（手機也只在標點斷，劇名不會從《》中間斷）；
   「48 場」這種數字＋單位在渲染時經過 `keepUnit()`，不要在資料檔裡塞不斷行空格。

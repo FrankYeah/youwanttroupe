@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Img } from "@/lib/types";
-import { ik, srcSet } from "@/lib/ik";
+import { imgSrc, srcSet } from "@/lib/ik";
 import { IconChevron, IconClose } from "@/components/site/icons";
 
 /** 劇照格＋燈箱。燈箱可以用左右鍵、手機左右滑切換，Esc 或關閉鈕離開 */
@@ -36,7 +36,7 @@ export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
     for (const d of [1, -1]) {
       const p = photos[(index + d + n) % n];
       const im = new Image();
-      im.src = ik(p.src, 1600);
+      im.src = imgSrc(p, 1600);
     }
   }, [index, n, photos]);
 
@@ -49,7 +49,7 @@ export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
           <li key={p.src + i}>
             <button type="button" onClick={() => open(i)} className="group block aspect-[3/2] w-full overflow-hidden bg-plate-2" aria-label={`放大第 ${i + 1} 張劇照`}>
               <img
-                src={ik(p.src, 720)}
+                src={imgSrc(p, 720)}
                 srcSet={srcSet(p, 960)}
                 sizes="(min-width: 1280px) 400px, (min-width: 768px) 31vw, 46vw"
                 width={p.w}
@@ -96,7 +96,7 @@ export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
             {cur && (
               <img
                 key={cur.src}
-                src={ik(cur.src, 1600)}
+                src={imgSrc(cur, 1600)}
                 srcSet={srcSet(cur)}
                 sizes="100vw"
                 width={cur.w}

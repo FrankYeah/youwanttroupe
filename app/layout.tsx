@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Big_Shoulders_Stencil, Noto_Sans_TC } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LangRuntime } from "@/components/site/LangSwitch";
 import { DEPLOY_URL, IS_PREVIEW, withBase } from "@/lib/site";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <LangRuntime />
       </body>
     </html>
   );
