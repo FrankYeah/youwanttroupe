@@ -1,4 +1,5 @@
 import { keepUnit, parseSchedule } from "@/lib/text";
+import { Glossed } from "@/components/ui/Glossed";
 
 /** 演出歷程做成一張票根：上半是標題，撕線下面是每個場次 */
 export function Ticket({ title, schedule, workTitle }: { title: string; schedule: string; workTitle: string }) {
@@ -16,11 +17,11 @@ export function Ticket({ title, schedule, workTitle }: { title: string; schedule
             {g.map((line, j) =>
               line.label ? (
                 <p key={j} className="font-bold leading-snug">
-                  {keepUnit(line.text)}
+                  <Glossed text={keepUnit(line.text)} />
                 </p>
               ) : (
                 <p key={j} className="font-num text-[1.05rem] font-semibold tabular-nums tracking-wide">
-                  {keepUnit(line.text)}
+                  <Glossed text={keepUnit(line.text)} />
                 </p>
               ),
             )}

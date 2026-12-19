@@ -3,6 +3,7 @@ import { nav } from "./nav";
 import { contact } from "@/content/site";
 import { IconFacebook, IconInstagram, IconYoutube } from "./icons";
 import { withBase } from "@/lib/site";
+import { Bi } from "@/components/ui/Bi";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -58,7 +59,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-7xl px-4 py-5 font-num text-sm tracking-wide text-ash sm:px-6 lg:px-8">© {year} 慾望劇團 You Want Troupe</p>
+        <p className="mx-auto max-w-7xl px-4 py-5 font-num text-sm tracking-wide text-ash sm:px-6 lg:px-8">© {year} <Bi zh="慾望劇團 You Want Troupe" en="You Want Troupe" />
+        </p>
       </div>
     </footer>
   );

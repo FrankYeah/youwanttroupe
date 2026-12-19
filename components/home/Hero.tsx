@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Picture } from "@/components/ui/Picture";
+import { Glossed } from "@/components/ui/Glossed";
 import { heroPhoto, heroPhotoAlt } from "@/content/home";
 
 /**
@@ -28,7 +29,9 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-paper/85 sm:text-lg">慾望劇團，2004 年成立於基隆的現代戲劇劇團。</p>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-paper/85 sm:text-lg">
+            <Glossed text="慾望劇團，2004 年成立於基隆的現代戲劇劇團。" />
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/works/" className="bg-flame px-6 py-3 font-bold text-plate transition-colors hover:bg-peach">
               看作品

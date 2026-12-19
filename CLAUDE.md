@@ -24,6 +24,8 @@
   作品網址是 `/works/<slug>/`（不帶分類），`app/works/[key]/` 同時產分類頁與作品頁。
 - 英文切換（`components/site/LangSwitch.tsx`）是 Google 網站翻譯，會改寫頁面的文字節點：**會變動的介面只能切 `hidden`，不要改字或卸載**（見 `WorksBrowser`），
   介面固定字用 `components/ui/Bi.tsx` 給中英兩份，英文模式下站內連結整頁重新載入。
+  團名與劇名有劇團指定的英文（2026-12-19），表在 `content/glossary.ts`，由 `components/ui/Glossed.tsx` 套用：**新增一個輸出作品文字的地方（標題、副標、內文、場次、圖說）就包一層 `<Glossed>`**，
+  漏了英文模式會出現 Google 直譯（「鷄籠」變 Chicken Cage）。只驗得到可見文字：建置後掃 `out/` 裡每個譯名詞，扣掉 `zh-only`、`alt`、`aria-label`、`sr-only` 之後應該是 0 次。
 - 自己寫的 CSS 一律放進 `@layer base`／`@layer components`。沒分層的規則會蓋掉所有 Tailwind class（第一版的 `img { height:auto }` 讓 logo 變巨大）。
 - 中文斷行照全域規範（`body` 的 keep-all、手機關掉）；標題用 `.title-keep`（手機也只在標點斷，劇名不會從《》中間斷）；
   「48 場」這種數字＋單位在渲染時經過 `keepUnit()`，不要在資料檔裡塞不斷行空格。

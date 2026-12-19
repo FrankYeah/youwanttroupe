@@ -1,5 +1,6 @@
 import type { TimelineYear } from "@/lib/types";
 import { keepUnit } from "@/lib/text";
+import { Glossed } from "@/components/ui/Glossed";
 
 /** 慾望年表：左邊是年份（2026-12 從橘色大鏤空字收成窄體白字，橘色只留給重點），右邊是那一年的事。舊站把年表塞在 300px 高的捲動框裡，這裡直接攤開 */
 export function Timeline({ entries }: { entries: TimelineYear[] }) {
@@ -19,8 +20,8 @@ export function Timeline({ entries }: { entries: TimelineYear[] }) {
           <ul className="space-y-4 md:col-span-9 md:pt-1">
             {t.items.map((it) => (
               <li key={it.title} className="max-w-[44em]">
-                <p className="leading-relaxed font-bold">{keepUnit(it.title)}</p>
-                {it.detail && <p className="mt-1 leading-relaxed whitespace-pre-line text-ash">{keepUnit(it.detail)}</p>}
+                <p className="leading-relaxed font-bold"><Glossed text={keepUnit(it.title)} /></p>
+                {it.detail && <p className="mt-1 leading-relaxed whitespace-pre-line text-ash"><Glossed text={keepUnit(it.detail)} /></p>}
               </li>
             ))}
           </ul>

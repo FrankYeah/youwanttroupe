@@ -7,6 +7,7 @@ import type { Work } from "@/lib/types";
 import { Hero } from "@/components/home/Hero";
 import { StoryVideo } from "@/components/home/StoryVideo";
 import { Picture } from "@/components/ui/Picture";
+import { Glossed } from "@/components/ui/Glossed";
 import { SectionTitle } from "@/components/ui/PageTitle";
 import { Timeline } from "@/components/site/Timeline";
 import { ContactLinks, SocialLinks } from "@/components/site/ContactLinks";
@@ -44,9 +45,9 @@ function FeaturedCard({ work: w, lead = false }: { work: Work; lead?: boolean })
           <span className="font-num text-[0.9375rem] font-semibold">{yearLabel(w)}</span>
           <span>{c?.label}</span>
         </p>
-        {w.kicker && <p className="mt-1 text-[0.8125rem] text-ash">{w.kicker}</p>}
-        <h3 className={`title-keep mt-1 leading-snug font-bold transition-colors group-hover:text-peach ${lead ? "text-[clamp(1.25rem,2vw,1.625rem)]" : "text-[1.0625rem]"}`}>{w.title}</h3>
-        {w.byline && <p className="mt-1 text-[0.8125rem] text-ash">{w.byline}</p>}
+        {w.kicker && <p className="mt-1 text-[0.8125rem] text-ash"><Glossed text={w.kicker} /></p>}
+        <h3 className={`title-keep mt-1 leading-snug font-bold transition-colors group-hover:text-peach ${lead ? "text-[clamp(1.25rem,2vw,1.625rem)]" : "text-[1.0625rem]"}`}><Glossed text={w.title} /></h3>
+        {w.byline && <p className="mt-1 text-[0.8125rem] text-ash"><Glossed text={w.byline} /></p>}
         <p className="mt-3 flex flex-wrap gap-x-2 text-[0.8125rem] text-ash">
           {w.tags.map((t) => (
             <span key={t}>#{t}</span>
@@ -82,7 +83,8 @@ export default function Home() {
         <div className="mt-10">
           <FeaturedCard work={lead} lead />
         </div>
-        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        {/* 剩下的件數是 3 的倍數才排 3 欄，不然桌機會有一件孤單排在最後一列（2026-12-19 精選改成 5 件，剩 4 件排 2×2） */}
+        <ul className={`mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 ${rest.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
           {rest.map((w) => (
             <li key={w.slug}>
               <FeaturedCard work={w} />

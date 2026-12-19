@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Bi } from "@/components/ui/Bi";
+import { Glossed } from "@/components/ui/Glossed";
 
 type Item = { slug: string; tags: string[]; node: ReactNode };
 type TagInfo = { name: string; en: string; intro: string };
@@ -54,10 +55,12 @@ export function WorksBrowser({ items, tags, defaultIntro, label }: { items: Item
       </div>
 
       <div className="mt-5 min-h-[1.75em] max-w-2xl text-ash">
-        <p hidden={tag !== ""}>{defaultIntro}</p>
+        <p hidden={tag !== ""}>
+          <Glossed text={defaultIntro} />
+        </p>
         {tags.map((t) => (
           <p key={t.name} hidden={tag !== t.name}>
-            {t.intro}
+            <Glossed text={t.intro} />
           </p>
         ))}
       </div>

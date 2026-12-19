@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { Glossed } from "./Glossed";
 
 /** 麵包屑：讓人知道自己在哪、一鍵回上一層（舊站的作品是彈窗，關掉之後要自己找回原本的位置） */
 export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
@@ -16,11 +17,11 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
             <li>
               {it.href ? (
                 <Link href={it.href} className="hover:text-peach">
-                  {it.label}
+                  <Glossed text={it.label} />
                 </Link>
               ) : (
                 <span aria-current="page" className="text-paper">
-                  {it.label}
+                  <Glossed text={it.label} />
                 </span>
               )}
             </li>

@@ -4,6 +4,7 @@ import { workHref, yearLabel } from "@/lib/works";
 import { getCategory } from "@/content/categories";
 import { Picture } from "@/components/ui/Picture";
 import { Bi } from "@/components/ui/Bi";
+import { Glossed } from "@/components/ui/Glossed";
 
 /** 作品卡：照片在上、年份與標題在下（舊站把標題疊在照片上、桌機要滑過才看得到，這裡一律直接顯示） */
 export function WorkCard({ work, showCategory = false, priority = false }: { work: Work; showCategory?: boolean; priority?: boolean }) {
@@ -32,9 +33,9 @@ export function WorkCard({ work, showCategory = false, priority = false }: { wor
             )}
           </p>
         )}
-        {work.kicker && <p className="mt-1 text-[0.8125rem] text-ash">{work.kicker}</p>}
-        <h3 className="title-keep mt-1 text-[1.0625rem] leading-snug font-bold transition-colors group-hover:text-peach">{work.title}</h3>
-        {work.byline && <p className="mt-1 text-[0.8125rem] text-ash">{work.byline}</p>}
+        {work.kicker && <p className="mt-1 text-[0.8125rem] text-ash"><Glossed text={work.kicker} /></p>}
+        <h3 className="title-keep mt-1 text-[1.0625rem] leading-snug font-bold transition-colors group-hover:text-peach"><Glossed text={work.title} /></h3>
+        {work.byline && <p className="mt-1 text-[0.8125rem] text-ash"><Glossed text={work.byline} /></p>}
       </div>
     </Link>
   );

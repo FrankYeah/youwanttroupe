@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Img } from "@/lib/types";
 import { imgSrc, srcSet } from "@/lib/ik";
 import { IconChevron, IconClose } from "@/components/site/icons";
+import { Glossed } from "@/components/ui/Glossed";
 
 /** 劇照格＋燈箱。燈箱可以用左右鍵、手機左右滑切換，Esc 或關閉鈕離開 */
 export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
@@ -117,7 +118,7 @@ export function Gallery({ photos, title }: { photos: Img[]; title: string }) {
               </>
             )}
           </div>
-          <p className="px-4 py-3 text-center text-sm text-ash sm:px-6">{title}</p>
+          <p className="px-4 py-3 text-center text-sm text-ash sm:px-6"><Glossed text={title} /></p>
         </div>
       </dialog>
     </>

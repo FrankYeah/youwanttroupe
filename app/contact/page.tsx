@@ -3,6 +3,7 @@ import { contact } from "@/content/site";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { ContactLinks, SocialLinks } from "@/components/site/ContactLinks";
 import { IconPin } from "@/components/site/icons";
+import { Bi } from "@/components/ui/Bi";
 
 export const metadata: Metadata = {
   title: "聯絡慾望",
@@ -29,7 +30,9 @@ export default function ContactPage() {
 
         <div className="lg:col-span-5">
           <div className="border-l-4 border-flame pl-6">
-            <p className="font-display text-xl font-black">慾望劇團 You Want Troupe</p>
+            <p className="font-display text-xl font-black">
+              <Bi zh="慾望劇團 You Want Troupe" en="You Want Troupe" />
+            </p>
             <p className="mt-3 flex gap-3 text-lg leading-relaxed">
               <IconPin className="mt-1.5 size-5 shrink-0 text-flame" />
               {contact.address}

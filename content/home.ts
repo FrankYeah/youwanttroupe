@@ -8,5 +8,5 @@ export const heroPhoto: Img = unableToGoHome!.photos[2];
 export const heroPhotoAlt = "《關於我們回（不了）家這件事》劇照：四位演員坐在一起大笑";
 
 // 首頁「精選代表作」：填作品的網址代稱（slug），順序就是首頁的順序。
-// ⚠️ 2026-12-16 劇團的訊息寫了「精選作品名單及排序：」但後面是空的，這 6 件是暫定的（四個分類都有、以近三年為主），等劇團給名單再換。
-export const featured: string[] = ["rain-letter", "unable-to-go-home", "keelung-400", "daxi-festival", "qidu-town", "teacher-training-program"];
+// 2026-12-19 劇團定案（群組 judiest 10:33）：雨信委託行、關於我們回(不了)家這件事、小灰俠、細姨的颱風夜、鷄籠・基隆世紀饗宴
+export const featured: string[] = ["rain-letter", "unable-to-go-home", "little-gray-man", "little-aunt", "keelung-400"];

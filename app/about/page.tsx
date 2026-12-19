@@ -3,6 +3,7 @@ import { intro, keyVisuals, timeline } from "@/content/site";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Picture } from "@/components/ui/Picture";
 import { Timeline } from "@/components/site/Timeline";
+import { Glossed } from "@/components/ui/Glossed";
 
 export const metadata: Metadata = {
   title: "關於慾望",
@@ -18,7 +19,9 @@ export default function AboutPage() {
       <section className="wrap grid gap-12 lg:grid-cols-12">
         <div className="space-y-6 text-lg leading-[1.95] lg:col-span-6">
           {intro.map((p) => (
-            <p key={p}>{p}</p>
+            <p key={p}>
+              <Glossed text={p} />
+            </p>
           ))}
         </div>
         {/* 舊站首頁的兩張主視覺拼貼（圖裡已經有標語與 logo） */}

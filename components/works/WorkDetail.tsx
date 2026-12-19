@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Work } from "@/lib/types";
 import { getCategory, getTag } from "@/content/categories";
 import { Bi } from "@/components/ui/Bi";
+import { Glossed } from "@/components/ui/Glossed";
 import { neighbors, plainTitle, tagHref, workHref, yearLabel } from "@/lib/works";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Picture } from "@/components/ui/Picture";
@@ -47,9 +48,9 @@ export function WorkDetail({ work: w }: { work: Work }) {
               {year}
             </p>
           )}
-          {w.kicker && <p className="mt-2 text-base text-ash">{w.kicker}</p>}
-          <h1 className="title-keep mt-1 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.25] font-black">{w.title}</h1>
-          {w.byline && <p className="mt-3 text-base text-ash">{w.byline}</p>}
+          {w.kicker && <p className="mt-2 text-base text-ash"><Glossed text={w.kicker} /></p>}
+          <h1 className="title-keep mt-1 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.25] font-black"><Glossed text={w.title} /></h1>
+          {w.byline && <p className="mt-3 text-base text-ash"><Glossed text={w.byline} /></p>}
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="作品標籤">
             {w.tags.map((t) => (
               <li key={t}>
@@ -121,7 +122,7 @@ export function WorkDetail({ work: w }: { work: Work }) {
                 <IconChevron dir="left" className="size-4" />
                 上一個
               </span>
-              <span className="title-keep mt-1 block text-base leading-snug font-bold group-hover:text-peach">{plainTitle(prev)}</span>
+              <span className="title-keep mt-1 block text-base leading-snug font-bold group-hover:text-peach"><Glossed text={plainTitle(prev)} /></span>
             </Link>
           ) : (
             <span />
@@ -132,7 +133,7 @@ export function WorkDetail({ work: w }: { work: Work }) {
                 下一個
                 <IconChevron className="size-4" />
               </span>
-              <span className="title-keep mt-1 block text-base leading-snug font-bold group-hover:text-peach">{plainTitle(next)}</span>
+              <span className="title-keep mt-1 block text-base leading-snug font-bold group-hover:text-peach"><Glossed text={plainTitle(next)} /></span>
             </Link>
           )}
         </div>
