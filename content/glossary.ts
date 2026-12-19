@@ -13,4 +13,7 @@ export const glossary: { zh: string[]; en: string }[] = [
   { zh: ["暖暖小鎮"], en: "Nuannuan Town" },
   { zh: ["七堵小鎮"], en: "Qidu Town" },
   { zh: ["大溪大禧"], en: "DAXI DAXI REVIVAL" },
+  // 2026-12-19 11:01 judiest 補的兩個（回 10:51 小野問的那題）。書名號在名稱中間，所以整串連書名號一起寫
+  { zh: ["《鷄籠・基隆》世紀饗宴"], en: "Jilong to Keelung: A 400th Anniversary Gala" },
+  { zh: ["劇場盛宴"], en: "Theatre Gala" },
 ];

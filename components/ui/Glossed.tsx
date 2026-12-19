@@ -16,7 +16,8 @@ export function splitGlossary(text: string): GlossPart[] {
   const raw = text.split(RE).filter((s) => s !== "");
   return raw.map((s, i) => {
     const title = s.startsWith("《") || s.endsWith("》");
-    const en = EN.get(s.replace(/^《/, "").replace(/》$/, ""));
+    // 名稱本身含書名號的（《鷄籠・基隆》世紀饗宴）先比原字，其餘去掉頭尾的書名號再比
+    const en = EN.get(s) ?? EN.get(s.replace(/^《/, "").replace(/》$/, ""));
     if (!en) return { text: s };
     const next = raw[i + 1] ?? "";
     return { text: s, en, title, spaceBefore: i > 0, spaceAfter: next !== "" && !NO_SPACE_AFTER.test(next) };
