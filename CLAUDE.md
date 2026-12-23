@@ -6,8 +6,8 @@
 ## 一定要知道的
 
 - **`CNAME` 不准動**（連動 GoDaddy 的 DNS）。客戶特別交代過。
-- **推到客戶 repo（`origin`）的 `main` 之前先確認 Pages Source 已經是「GitHub Actions」**（`gh api repos/YouWantTroupe/youwant/pages --jq .build_type` 要是 `workflow`，`legacy` 就是還沒切）。沒切就推，正式站會變成這份 repo 的 README。順序見 README「指令」最後一段。
-- 正式站是客戶自己的 GitHub Pages（repo `YouWantTroupe/youwant`，remote `origin`，Frank 只有讀取權）。
+- **推到客戶 repo（`origin`）的 `main` 就會部署正式站**（2026-12-23 上線）。Pages Source 要維持「GitHub Actions」：`gh api repos/YouWantTroupe/youwant/pages --jq .build_type` 要是 `workflow`，被改回 `legacy` 時推上去，正式站會變成這份 repo 的 README。
+- 正式站是客戶自己的 GitHub Pages（repo `YouWantTroupe/youwant`，remote `origin`，FrankYeah 是協作者、可以推，改 Pages 設定要劇團帳號）。
   給客戶看的預覽站是 Frank 的 GitHub repo `FrankYeah/youwanttroupe`（remote `frank`，`git push frank rebuild:main` 就部署到
   https://frankyeah.github.io/youwanttroupe/）；另有一個給 Frank 自己看的 Cloudflare 預覽站（`npm run deploy:preview`）。
   ⚠️ Cloudflare 預覽站對影片的分段請求一律回 200（2026-10-04 實測，GitHub Pages 回 206），iPhone 的 Safari 要 206 才播得了影片，
