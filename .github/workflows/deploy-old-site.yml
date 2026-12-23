@@ -1,0 +1,30 @@
+# 過渡用：把 repo 裡現有的舊站檔案原封不動改由 GitHub Actions 部署，只手動觸發。
+# 新站（rebuild 分支）合併進來之後由 deploy.yml 接手，這支就刪掉。
+name: 部署舊站（過渡用）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5
