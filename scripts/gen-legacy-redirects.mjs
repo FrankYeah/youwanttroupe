@@ -2,6 +2,9 @@
 // GitHub Pages 沒有伺服器端轉址，所以每個舊網址放一個立刻跳轉的小頁面（meta refresh＋JS＋canonical）。
 // 跳轉目標寫成相對路徑（"team/"）：舊網址都在根目錄，正式站跳到 /team/、掛在子路徑的預覽站跳到 /youwanttroupe/team/，
 // 同一份檔案兩邊都對。canonical 照樣寫正式站的完整網址。
+// ⚠️ 轉址頁不可以加 noindex：Google 把 0 秒的 meta refresh 當成永久轉址，會把舊網址累積的排名接到新網址；
+// 加了 noindex 就整頁丟掉、不接（2026-12-28 Search Console 來信，originalProduct.html、dramaTeach.html 兩頁）。
+// canonical 不帶 ?tag=：作品列表的標籤網址自己宣告的標準網址是 /works/，這裡要跟它一致。
 // 用法：node scripts/gen-legacy-redirects.mjs   （改了對照表才需要重跑）
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -28,14 +31,16 @@ export const LEGACY = {
 // "/team/" → "team/"
 export const relative = (to) => to.replace(/^\//, "");
 
+// "/works/?tag=…" → "/works/"
+export const canonicalPath = (to) => to.split(/[?#]/)[0];
+
 const page = (to) => `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>頁面已搬家｜慾望劇團 You Want Troupe</title>
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://youwanttroupe.com${to.split("#")[0]}">
+<link rel="canonical" href="https://youwanttroupe.com${canonicalPath(to)}">
 <meta http-equiv="refresh" content="0; url=${relative(to)}">
 <script>location.replace(${JSON.stringify(relative(to))})</script>
 <style>body{margin:0;padding:2rem;background:#120c0a;color:#f7f3dc;font:1.1rem/1.8 "PingFang TC",sans-serif}a{color:#f6b272}</style>

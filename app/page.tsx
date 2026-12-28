@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { timeline } from "@/content/site";
 import { featured } from "@/content/home";
@@ -12,6 +13,9 @@ import { SectionTitle } from "@/components/ui/PageTitle";
 import { Timeline } from "@/components/site/Timeline";
 import { ContactLinks, SocialLinks } from "@/components/site/ContactLinks";
 import { OrganizationJsonLd } from "@/components/site/JsonLd";
+
+// 標題、描述用 layout 的預設；這裡只宣告標準網址，/index.html 才不會被 Google 當成另一個首頁
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // 首頁五個區塊（2026-12-16 劇團定案）：主視覺、一分鐘認識慾望、精選代表作、慾望年表摘要、聯絡合作。
 // 原本的「慾望作品」（分類與作品數字）與「近期作品」兩區拿掉，由精選代表作取代；作品數字也一併拿掉。

@@ -53,7 +53,7 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>https:\/\/youwanttroupe\.com([^<]
 for (const u of sitemapUrls) if (!existsSync(fileFor(u))) fail(`sitemap 列了不存在的頁面：${u}`);
 
 // 3. 舊網址轉址頁
-const { LEGACY, relative: rel } = await import("./gen-legacy-redirects.mjs");
+const { LEGACY, relative: rel, canonicalPath } = await import("./gen-legacy-redirects.mjs");
 for (const [from, to] of Object.entries(LEGACY)) {
   const f = join(OUT, from);
   if (!existsSync(f)) {
@@ -63,7 +63,13 @@ for (const [from, to] of Object.entries(LEGACY)) {
   const html = readFileSync(f, "utf8");
   if (!html.includes(`url=${rel(to)}`)) fail(`/${from} 沒有轉到 ${to}（要寫成相對路徑 ${rel(to)}）`);
   if (!existsSync(fileFor(to))) fail(`/${from} 轉到的 ${to} 不存在`);
+  // 加了 noindex，Google 會丟掉這一頁、不把舊網址的排名接到新網址（見 gen-legacy-redirects.mjs 檔頭）
+  if (/noindex/i.test(html)) fail(`/${from} 有 noindex，轉址頁不可以加`);
+  if (!html.includes(`<link rel="canonical" href="https://youwanttroupe.com${canonicalPath(to)}">`)) fail(`/${from} 的 canonical 不是 https://youwanttroupe.com${canonicalPath(to)}`);
 }
+
+// 首頁要宣告標準網址：/index.html 也打得開，沒宣告的話 Google 會當成兩個重複的首頁
+if (!/<link rel="canonical" href="https:\/\/[^"]+"/.test(readFileSync(join(OUT, "index.html"), "utf8"))) fail("首頁沒有 canonical");
 
 // 4. 站內連結與錨點
 const htmlFiles = walk(OUT).filter((f) => f.endsWith(".html"));
