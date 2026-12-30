@@ -102,7 +102,6 @@ export const timeline: TimelineYear[] = [
 // 慾望成員（順序照舊站；2026-12-30 劇團更新名單，兩位新成員接在離開的兩位行政的位置）
 export const team: Member[] = [
   { name: "黃品文", role: "團長/藝術總監", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2026/%E7%B7%A8%E5%B0%8E_%E9%BB%83%E5%93%81%E6%96%87__2jDSaWu7.JPG", w: 3024, h: 4032 } },
-  { name: "葉禹廷", role: "技術總監", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E6%8A%80%E8%A1%93%E7%B8%BD%E7%9B%A3_%E8%91%89%E7%A6%B9%E5%BB%B7_tmBX5zBaW.jpg?updatedAt=1737532163725", w: 3024, h: 3024 } },
   { name: "林顥原", role: "專職行政", photo: { src: "/photos/team/lin-haoyuan.webp", w: 1600, h: 2134 } },
   { name: "林宛臻", role: "專案執行", photo: { src: "/photos/team/lin-wanzhen.webp", w: 1600, h: 2134 } },
   { name: "楊尹寧", role: "團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%9C%98%E5%93%A1_%E6%A5%8A%E5%B0%B9%E5%AF%A7_tiGou1IPW.jpg?updatedAt=1737532164901", w: 4284, h: 4284 } },
