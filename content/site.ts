@@ -99,16 +99,15 @@ export const timeline: TimelineYear[] = [
   ] },
 ];
 
-// 慾望成員（順序照舊站）
+// 慾望成員（順序照舊站；2026-12-30 劇團更新名單，兩位新成員接在離開的兩位行政的位置）
 export const team: Member[] = [
   { name: "黃品文", role: "團長/藝術總監", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2026/%E7%B7%A8%E5%B0%8E_%E9%BB%83%E5%93%81%E6%96%87__2jDSaWu7.JPG", w: 3024, h: 4032 } },
   { name: "葉禹廷", role: "技術總監", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E6%8A%80%E8%A1%93%E7%B8%BD%E7%9B%A3_%E8%91%89%E7%A6%B9%E5%BB%B7_tmBX5zBaW.jpg?updatedAt=1737532163725", w: 3024, h: 3024 } },
-  { name: "董岳鑨", role: "專案經理", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2026/%E8%91%A3%E5%B2%B3%E9%91%A8_4iudxdY2h.jpg", w: 2252, h: 2904 } },
-  { name: "林佳慧", role: "宣傳", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%AE%A3%E5%82%B3_%E6%9E%97%E4%BD%B3%E6%85%A7_ui_mSJWuN1.jpg?updatedAt=1737532164905", w: 4284, h: 4284 } },
+  { name: "林顥原", role: "專職行政", photo: { src: "/photos/team/lin-haoyuan.webp", w: 1600, h: 2134 } },
+  { name: "林宛臻", role: "專案執行", photo: { src: "/photos/team/lin-wanzhen.webp", w: 1600, h: 2134 } },
   { name: "楊尹寧", role: "團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%9C%98%E5%93%A1_%E6%A5%8A%E5%B0%B9%E5%AF%A7_tiGou1IPW.jpg?updatedAt=1737532164901", w: 4284, h: 4284 } },
-  { name: "許騎凱", role: "團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%9C%98%E5%93%A1_%E8%A8%B1%E9%A8%8E%E5%87%B1__jKOMXlt6.jpg?updatedAt=1737532163792", w: 2047, h: 2048 } },
-  { name: "游博凱", role: "團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%9C%98%E5%93%A1_%E6%B8%B8%E5%8D%9A%E5%87%B1_O_lRnA7bt.jpg?updatedAt=1737532164778", w: 2048, h: 2048 } },
-  { name: "鄭孟庭", role: "團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2026/%E9%84%AD%E5%AD%9F%E5%BA%AD_iKvaLrqwA.HEIC", w: 5712, h: 4284 } },
+  { name: "許騎凱", role: "核心團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2025/202501_%E5%9C%98%E5%93%A1_%E8%A8%B1%E9%A8%8E%E5%87%B1__jKOMXlt6.jpg?updatedAt=1737532163792", w: 2047, h: 2048 } },
+  { name: "鄭孟庭", role: "核心團員", photo: { src: "https://ik.imagekit.io/6kih0zmqlw/group/2026/%E9%84%AD%E5%AD%9F%E5%BA%AD_iKvaLrqwA.HEIC", w: 5712, h: 4284 } },
 ];
 
 // 聯絡資訊（照舊站聯絡頁）
